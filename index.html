@@ -3981,7 +3981,8 @@ window.Admin = Admin;
     Hub.iniciar();
   }
   // PWA: guarda a casca do app para abrir rápido (só em https e fora de iframes)
-  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) navigator.serviceWorker.register('sw.js').catch(() => { });
+  // arquivo único: sem cache offline; remove service workers antigos que possam ter ficado no navegador
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => { });
   document.addEventListener('DOMContentLoaded', main);
   addEventListener('hashchange', () => location.reload());
 })();
